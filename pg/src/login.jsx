@@ -91,8 +91,8 @@ function LoginForm() {
             {...register("password", {
               required: "Please enter valid password",
               minLength: {
-                value: 5,
-                message: "Password must be at least 5 characters",
+                value: 4,
+                message: "Password must be at least 4 characters",
               },
             })}
           />
