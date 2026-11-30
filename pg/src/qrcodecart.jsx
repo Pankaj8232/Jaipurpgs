@@ -42,7 +42,7 @@ async function Bookpg() {
     const bookingids = [];
 
     for (let item of items) {
-      const response = await fetch("https://pgbackend-umber.vercel.app/booking", {
+      const response = await fetch("https://pgbackend-umber.vercel.app/addbooking", {
         method: "POST",
         headers: {
           "Content-Type": "application/json"

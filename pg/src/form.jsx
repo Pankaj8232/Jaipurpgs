@@ -1,6 +1,9 @@
 
 import { useForm } from "react-hook-form"
 import toast, { Toaster } from "react-hot-toast"
+import { useNavigate } from "react-router-dom";
+
+
 
 function Form() {
 
@@ -10,6 +13,9 @@ function Form() {
         reset,
         formState: { errors }
     } = useForm()
+
+    const navigate=useNavigate()
+
 
     const login = localStorage.getItem("login")
 
@@ -33,8 +39,11 @@ async function Postenquiry(data) {
             toast.error("Try again")
         }
 
+        
+
     } else {
         toast.error("Login to send enquiry")
+        navigate("./login")
     }
 }
 
