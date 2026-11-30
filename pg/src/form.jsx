@@ -43,7 +43,7 @@ async function Postenquiry(data) {
 
     } else {
         toast.error("Login to send enquiry")
-        navigate("./login")
+        navigate("/login")
     }
 }
 
