@@ -1,3 +1,4 @@
+
 import React, { useState } from "react";
 import { Qrcodegenerator } from "./pages/qrcode";
 import { useCart } from "react-use-cart";
@@ -9,40 +10,23 @@ function Qrcodecart() {
   const { items, cartTotal, emptyCart } = useCart();
   const navigate = useNavigate();
 
-  const qrvalue = `upi://pay?pa=8905509313-3@ybl&pn=JaipurStays&am=${cartTotal}&cu=INR`;
-
   const [utr, setutr] = useState("");
   const [utralert, setutralert] = useState("");
 
-  async function Postutr() {
-    const apilink = await fetch("https://pgbackend-umber.vercel.app/addbooking", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        utr: utr
-      })
-    });
+  const qrvalue = `upi://pay?pa=8905509313-3@ybl&pn=JaipurStays&am=${cartTotal}&cu=INR`;
 
-    if (!apilink.ok) {
-      throw new Error("Failed to save UTR");
+  async function Bookpg() {
+
+    if (utr.trim().length < 5) {
+      setutralert("Please enter valid UTR number");
+      return;
     }
-  }
 
-async function Bookpg() {
-  if (utr.trim().length < 5) {
-    setutralert("Please enter valid UTR number");
-    return;
-  }
-
-  let user = JSON.parse(localStorage.getItem("loggedinuser"));
-
-  try {
-    const bookingids = [];
+    let user = JSON.parse(localStorage.getItem("loggedinuser"));
 
     for (let item of items) {
-      const response = await fetch("https://pgbackend-umber.vercel.app/addbooking", {
+
+      let response = await fetch("https://pgbackend-umber.vercel.app/addbooking", {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
@@ -62,19 +46,15 @@ async function Bookpg() {
       });
 
       if (!response.ok) {
-        throw new Error("Booking failed");
+        toast.error("Failed to save booking");
+        return;
       }
-
-      bookingids.push(await response.json());
     }
 
     toast.success("Booking submitted successfully");
     emptyCart();
     navigate("/");
-  } catch (error) {
-    toast.error("Failed to save booking");
   }
-}
 
   return (
     <>
@@ -82,6 +62,7 @@ async function Bookpg() {
 
       <div className="qrcode-page">
         <div className="qrcode-card">
+
           <h1 className="qrcode-heading">Complete Your Payment</h1>
 
           <p className="qrcode-description">
@@ -122,6 +103,7 @@ async function Bookpg() {
           <button className="paymentbutton" onClick={Bookpg}>
             Payment Done
           </button>
+
         </div>
       </div>
     </>
