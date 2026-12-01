@@ -57,11 +57,12 @@ function Header() {
     navigate("/profile");
   }
 
-  const filter = data.filter((pro) =>
-    pro.name.toLowerCase().includes(search.toLowerCase())||
-    pro.location.toLowerCase().includes(search.toLowerCase())
+  
+const filter = data.filter((pro) =>
+  (pro.name || "").toLowerCase().includes(search.toLowerCase()) ||
+  (pro.location || "").toLowerCase().includes(search.toLowerCase())
+);
 
-  );
 
   return (
     <>
