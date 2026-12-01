@@ -9318,3 +9318,52 @@ body {
     font-size: 17px;
   }
 }
+
+
+
+.enquiryform {
+    max-width: 500px;
+    margin: 40px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.enquiryform textarea {
+    padding: 15px;
+    min-height: 110px;
+    background: #222;
+    color: white;
+    border: 1px solid #444;
+    border-radius: 7px;
+    outline: none;
+    resize: vertical;
+}
+
+.enquiryform textarea:focus {
+    border-color: #f97316;
+}
+
+.enquiryform button,
+.enquirylogin button {
+    padding: 12px 22px;
+    background: #f97316;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.enquiryform p {
+    color: #ff5555;
+    font-size: 13px;
+}
+
+.enquirylogin {
+    text-align: center;
+    margin: 30px auto;
+}
+
+.enquirylogin button {
+    margin-top: 12px;
+}
