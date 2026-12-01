@@ -9367,3 +9367,19 @@ body {
 .enquirylogin button {
     margin-top: 12px;
 }
+
+
+
+.profileeidtlabel {
+    display: inline-block;
+    color: #f97316;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #f97316;
+    margin-bottom: 20px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+

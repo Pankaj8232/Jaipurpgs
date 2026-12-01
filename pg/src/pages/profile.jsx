@@ -272,6 +272,7 @@ function Profile() {
         {editform && (
           <div className="addnewuserpopup">
             <form onSubmit={Editdata}>
+              <label className="profileeidtlabel">Edit Profile</label>
               <i
                 id="closepopup"
                 className="fas fa-times-circle"
