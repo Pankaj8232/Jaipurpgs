@@ -92,6 +92,7 @@ const filter = data.filter((pro) =>
           <NavLink to="/cart" className={({ isActive }) => (isActive ? "active" : "")}>
             Cart <span className="totaluniqueitem">{totalUniqueItems}</span>
           </NavLink>
+          <NavLink>pankaj</NavLink>
         </div>
 
         <input
