@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import toast, { Toaster } from "react-hot-toast";
+import { Helmet } from "react-helmet-async";
 
 function Profile() {
   const [user, setuser] = useState({});
@@ -158,6 +159,9 @@ function Profile() {
   if (login === "yes") {
     return (
       <>
+      <Helmet>
+        <title>My profile</title>
+      </Helmet>
         <Toaster />
 
         <div className="profile-container">

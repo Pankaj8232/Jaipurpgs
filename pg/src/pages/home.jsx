@@ -9,10 +9,14 @@ import { Footer } from "../footet";
 import { Featurearray } from "../featureproductsarray/featureproducts";
 import { Toaster } from "react-hot-toast";
 import { Filter } from "../filter";
+import { Helmet } from "react-helmet-async";
 
 function Home() {
   return (
     <>
+    <Helmet>
+      <title>JaipurStays</title>
+    </Helmet>
       <Toaster containerStyle={{ zIndex: 20000 }} />
       <Header />
       <Banner />

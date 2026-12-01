@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
+import { Helmet } from "react-helmet-async";
 
 function Registeruser() {
   const [eye, seteye] = useState("fas fa-eye-slash");
@@ -89,6 +90,9 @@ function Registeruser() {
 
   return (
     <>
+    <Helmet>
+      <title>User Register</title>
+    </Helmet>
       <Toaster />
 
       <form className="registerform" onSubmit={handleSubmit(Register)}>

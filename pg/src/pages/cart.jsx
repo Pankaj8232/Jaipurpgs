@@ -5,6 +5,7 @@ import { Footer } from "../footet";
 import toast, { Toaster } from "react-hot-toast";
 import { Bookseats } from "../featureproductsarray/bookseats";
 import { Link, useNavigate } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
 
 function Cart() {
   const {
@@ -35,6 +36,7 @@ function Cart() {
     if (isEmpty) {
       return (
         <>
+       
           <Header />
 
           <Toaster containerStyle={{ zIndex: 20000 }} />
@@ -60,6 +62,9 @@ function Cart() {
 
     return (
       <>
+       <Helmet>
+          <title>Cart</title>
+        </Helmet>
         <Toaster position="top-right" containerStyle={{ zIndex: 20000 }} />
 
         <Header />

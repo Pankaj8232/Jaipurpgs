@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { Helmet } from "react-helmet-async";
 import toast, { Toaster } from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
@@ -69,6 +70,9 @@ function Adminlogin() {
 
   return (
     <>
+    <Helmet>
+      <title>Admin login</title>
+    </Helmet>
       <Toaster />
       <div className="adminlogin">
         <h3 className="adminheading">Admin Login</h3>
