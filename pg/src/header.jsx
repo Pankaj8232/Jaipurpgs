@@ -3,6 +3,7 @@ import toast from "react-hot-toast";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useCart } from "react-use-cart";
 import { themecontext } from "./context/theme";
+import { Helmet } from "react-helmet";
 
 function Header() {
   const { totalUniqueItems } = useCart();
@@ -57,11 +58,17 @@ function Header() {
   }
 
   const filter = data.filter((pro) =>
-    pro.name.toLowerCase().includes(search.toLowerCase())
+    pro.name.toLowerCase().includes(search.toLowerCase())||
+    pro.location.toLowerCase().includes(search.toLowerCase())
+
   );
 
   return (
     <>
+    <Helmet>
+      <title>Pgproject</title>
+      <meta />
+    </Helmet>
       <div className="header">
         <div className="logo">
           <span>J</span>
