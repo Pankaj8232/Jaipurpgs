@@ -3,7 +3,7 @@ import toast from "react-hot-toast";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useCart } from "react-use-cart";
 import { themecontext } from "./context/theme";
-import { Helmet } from "react-helmet";
+import { Helmet } from "react-helmet-async";
 
 function Header() {
   const { totalUniqueItems } = useCart();
@@ -92,7 +92,6 @@ const filter = data.filter((pro) =>
           <NavLink to="/cart" className={({ isActive }) => (isActive ? "active" : "")}>
             Cart <span className="totaluniqueitem">{totalUniqueItems}</span>
           </NavLink>
-          <NavLink>pankaj</NavLink>
         </div>
 
         <input
