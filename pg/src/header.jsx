@@ -65,7 +65,6 @@ function Header() {
 
   return (
     <>
-    <h1>pankaj</h1>
     <Helmet>
       <title>Pgproject</title>
       <meta />
